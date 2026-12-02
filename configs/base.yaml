@@ -1,0 +1,44 @@
+# Shared settings. Model configs inherit from this file via `base: base.yaml`.
+data:
+  data_dir: data                       # datasets are downloaded here (git-ignored)
+  splits_file: data/splits/cifar10_splits.json
+  split_seed: 2024                     # fixed for all models and seeds: one partition
+  fractions: {train: 0.8, val: 0.1, calibration: 0.1}
+  num_workers: 2
+  augment: true
+  limit_train: null                    # integer to subsample (smoke tests only)
+  limit_eval: null
+
+seeds: [0, 1, 2]
+device: auto
+output_dir: experiments
+
+training:
+  epochs: 60
+  batch_size: 128
+  optimizer: sgd
+  lr: 0.05
+  momentum: 0.9
+  weight_decay: 5.0e-4
+  scheduler: cosine
+  label_smoothing: 0.0                  # kept at 0: smoothing changes calibration
+  patience: 15
+  max_batches_per_epoch: null
+
+evaluation:
+  batch_size: 256
+  ece_bins: 15
+  ood_limit: null                      # SVHN test has 26,032 images; null = all
+  robustness:
+    corruptions: [gaussian_noise, gaussian_blur, brightness, contrast]
+    severities: [1, 2, 3, 4, 5]
+    limit: null                        # images per corruption level; null = full test set
+    seed: 0
+  mc_dropout:
+    enabled: false
+    n_samples: 20
+  selective:
+    target_coverage: 0.8               # threshold chosen on VALIDATION data
+  bootstrap:
+    n_resamples: 1000
+    alpha: 0.05

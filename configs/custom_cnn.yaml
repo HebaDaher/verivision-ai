@@ -1,0 +1,9 @@
+base: base.yaml
+model:
+  name: custom_cnn
+  pretrained: false
+  normalization: cifar10
+  image_size: 32
+  kwargs: {channels: [32, 64, 128], conv_dropout: 0.1, fc_dropout: 0.5, hidden: 256}
+evaluation:
+  mc_dropout: {enabled: true, n_samples: 20}

@@ -1,0 +1,9 @@
+base: base.yaml
+model:
+  name: resnet18
+  pretrained: true                     # torchvision ResNet18_Weights.IMAGENET1K_V1
+  normalization: imagenet
+  image_size: 32
+  kwargs: {cifar_stem: true}           # 3x3 stride-1 stem, no max-pool (see src/models/factory.py)
+training:
+  lr: 0.05

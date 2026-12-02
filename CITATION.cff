@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "VeriVision AI: Uncertainty-Aware and Explainable Deep Learning for Reliable Image Classification"
+type: software
+authors:
+  - family-names: Daher
+    given-names: Heba
+version: 0.1.0
+date-released: 2026-12-02
+license: MIT
+repository-code: "https://github.com/HebaDaher/verivision-ai"
+abstract: >-
+  Independent research project and unpublished technical report studying confidence
+  calibration, uncertainty estimation, selective prediction, Grad-CAM explanations,
+  out-of-distribution detection and corruption robustness for CIFAR-10 classifiers.
+keywords: [uncertainty estimation, calibration, selective prediction, explainable AI, out-of-distribution detection]

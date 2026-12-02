@@ -1,0 +1,14 @@
+# Extension model. Larger input size is needed for MobileNetV3's aggressive downsampling.
+base: base.yaml
+model:
+  name: mobilenet_v3_small
+  pretrained: true                     # torchvision MobileNet_V3_Small_Weights.IMAGENET1K_V1
+  normalization: imagenet
+  image_size: 96
+  kwargs: {}
+training:
+  optimizer: adamw
+  lr: 1.0e-3
+  weight_decay: 0.05
+evaluation:
+  mc_dropout: {enabled: true, n_samples: 20}   # its classifier contains a Dropout layer
